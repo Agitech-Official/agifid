@@ -227,7 +227,15 @@ const otherLang = lang === 'fr' ? (altLangUrl?.includes('-nl') ? 'nl' : 'en') : 
             grecaptcha.execute(RECAPTCHA_SITEKEY, { action: 'contact' }).then((token) => {
               const field = contactForm.querySelector('input[name="g-recaptcha-response"]');
               if (field) field.value = token;
-              contactForm.submit();
+              // Relay through /api/lead (Formspree email + Odoo lead). Any failure falls back
+              // to the plain Formspree post, exactly as before.
+              fetch('/api/lead', { method: 'POST', body: new FormData(contactForm) })
+                .then((r) => {
+                  if (!r.ok) throw new Error('lead relay failed');
+                  const next = contactForm.querySelector('input[name="_next"]');
+                  window.location.href = '/' + ((next && next.value) || 'merci-formulaire.html').replace(/^\//, '');
+                })
+                .catch(() => contactForm.submit());
             });
           });
         });
