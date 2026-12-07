@@ -14,6 +14,14 @@ export default defineConfig({
   build: {
     format: 'file',
   },
+  // Behind Vercel the forwarded host is only trusted for these domains; without this Astro's
+  // same-origin check rejects the contact form relay (/api/lead) with a 403.
+  security: {
+    allowedDomains: [
+      { hostname: 'www.agifid.be', protocol: 'https' },
+      { hostname: 'agifid.be', protocol: 'https' },
+    ],
+  },
   integrations: [
     react(),
     keystatic(),
