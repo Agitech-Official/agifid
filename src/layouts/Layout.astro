@@ -243,5 +243,44 @@ const otherLang = lang === 'fr' ? (altLangUrl?.includes('-nl') ? 'nl' : 'en') : 
     });
   </script>
 )}
+<script>
+  // Lead source for the Odoo CRM: remember where the visit came from (kept for this tab only)
+  // and add it as hidden fields to every Formspree form when it is sent (/api/lead forwards them).
+  const KEY = 'agi_utm';
+  const query = new URLSearchParams(location.search);
+  const data: Record<string, string> = {};
+  for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid']) {
+    const v = query.get(k);
+    if (v) data[k] = v.slice(0, 200);
+  }
+  const adClick = data.gclid || data.gbraid || data.wbraid; // Google Ads auto-tagging
+  if (adClick) { data.utm_source ||= 'google'; data.utm_medium ||= 'cpc'; }
+  let stored: Record<string, string> | null = null;
+  try { stored = JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch {}
+  if (!data.utm_source && !stored) {
+    // No campaign tag: use the referring site, otherwise it is a direct visit.
+    let host = '';
+    try { host = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch {}
+    const external = host && host !== location.hostname.replace(/^www\./, '');
+    data.utm_source = external ? host : 'direct';
+    data.utm_medium = !external ? 'none' : /(^|\.)(google|bing|duckduckgo|ecosia|yahoo|qwant)\./.test(host) ? 'organic' : 'referral';
+  }
+  // Same wording as the "Lead Source" field in the CRM; left empty when the web can't tell.
+  const leadSource = adClick || /^(cpc|ppc|paid|paid[-_ ].+|display)$/i.test(data.utm_medium ?? '') ? 'Paid Ads'
+    : data.utm_medium === 'organic' ? 'Organic Search' : '';
+  const utm = data.utm_source ? { ...data, lead_source: leadSource, landing_page: location.pathname } : stored;
+  try { sessionStorage.setItem(KEY, JSON.stringify(utm)); } catch {}
+
+  // Capture phase: the fields are in place before the form's own submit handler reads it.
+  document.addEventListener('submit', (e) => {
+    const form = e.target as HTMLFormElement;
+    if (!form.action.startsWith('https://formspree.io/')) return;
+    for (const [name, value] of Object.entries(utm ?? {})) {
+      const input = (form.querySelector(`input[name="${name}"]`) ??
+        form.appendChild(Object.assign(document.createElement('input'), { type: 'hidden', name }))) as HTMLInputElement;
+      input.value = value;
+    }
+  }, true);
+</script>
 </body>
 </html>
