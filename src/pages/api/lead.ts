@@ -34,6 +34,8 @@ export const POST: APIRoute = async ({ request }) => {
       field(data, 'gclid') && `gclid : ${field(data, 'gclid')}`,
       field(data, 'utm_term') && `utm_term : ${field(data, 'utm_term')}`,
       field(data, 'utm_content') && `utm_content : ${field(data, 'utm_content')}`,
+      field(data, 'lead_source') && `Lead Source : ${field(data, 'lead_source')}`,
+      field(data, 'landing_page') && `Page d'arrivée : ${field(data, 'landing_page')}`,
     ].filter(Boolean);
     const message = [field(data, 'message'), ...extra].filter(Boolean).join('\n');
     try {
@@ -50,6 +52,7 @@ export const POST: APIRoute = async ({ request }) => {
           utm_source: field(data, 'utm_source'),
           utm_medium: field(data, 'utm_medium'),
           utm_campaign: field(data, 'utm_campaign'),
+          lead_source: field(data, 'lead_source'),
         }),
         signal: AbortSignal.timeout(ODOO_TIMEOUT_MS),
       });
