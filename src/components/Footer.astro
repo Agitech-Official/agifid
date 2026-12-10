@@ -14,7 +14,7 @@ const strings = {
     why: 'Pourquoi nous', services: 'Services', contact: 'Contact', blog: 'Actualités', about: 'À propos', agitech: 'Agitech',
     nav: 'Navigation', whyAnchor: 'pourquoi',
     rights: '© 2026 AgiFid. Tous droits réservés.',
-    privacy: 'Politique de Confidentialité', terms: 'Conditions générales', manage: 'Gérer les cookies', itaa: 'Cabinet agréé ITAA',
+    privacy: 'Politique de Confidentialité', terms: 'Conditions générales', manage: 'Gérer les cookies', itaa: 'Cabinet agréé ITAA n° 53.591.688',
   },
   en: {
     newsletter: 'Subscribe to our newsletter', emailPlaceholder: 'Your email',
@@ -23,7 +23,7 @@ const strings = {
     why: 'Why us', services: 'Services', contact: 'Contact', blog: 'Insights', about: 'About', agitech: 'Agitech',
     nav: 'Navigation', whyAnchor: 'why',
     rights: '© 2026 AgiFid. All rights reserved.',
-    privacy: 'Privacy Policy', terms: 'General Terms', manage: 'Manage cookies', itaa: 'ITAA-certified firm',
+    privacy: 'Privacy Policy', terms: 'General Terms', manage: 'Manage cookies', itaa: 'ITAA-certified firm no. 53.591.688',
   },
   nl: {
     newsletter: 'Schrijf u in voor onze nieuwsbrief', emailPlaceholder: 'Uw e-mailadres',
@@ -32,7 +32,7 @@ const strings = {
     why: 'Waarom wij', services: 'Diensten', contact: 'Contact', blog: 'Nieuws', about: 'Over ons', agitech: 'Agitech',
     nav: 'Navigatie', whyAnchor: 'waarom',
     rights: '© 2026 AgiFid. Alle rechten voorbehouden.',
-    privacy: 'Privacybeleid', terms: 'Algemene voorwaarden', manage: 'Cookies beheren', itaa: 'Erkend door het ITAA',
+    privacy: 'Privacybeleid', terms: 'Algemene voorwaarden', manage: 'Cookies beheren', itaa: 'ITAA-erkenningsnummer 53.591.688',
   },
 }[lang];
 
@@ -68,7 +68,8 @@ const base = pageType === 'home' ? '' : { fr: '/index.html', en: '/index-en.html
             <p>11 Clos Lucien Outers, 1160</p>
             <p>Brussels, Belgium</p>
             <p>TVA BE 1043.103.059</p>
-            <p>{strings.itaa}</p>
+            <p><a href="tel:+3226158552">+32 2 615 85 52</a></p>
+            <p class="itaa-number"><a href="https://search.itaa.be/fr-fr/Details/Account?Number=53591688&amp;Hash=3b12763b7b3a77ffdfe8c88b120119adfa75f811" target="_blank" rel="noopener">{strings.itaa}</a></p>
           </div>
         </div>
       </div>

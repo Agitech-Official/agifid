@@ -125,6 +125,9 @@
   .methodology-section { padding: 5.5rem 0; background: var(--offwhite); }
   .methodology-section .row { display: grid; grid-template-columns: 0.8fr 2fr; gap: 3rem; }
   .methodology-section .title h3 { font-size: 1.9rem; }
+  .itaa-number { margin-top: 0.5rem; font-weight: 600; }
+  .itaa-number a { text-decoration: underline; text-underline-offset: 3px; }
+  .itaa-number a:hover { color: var(--violet); }
   .methodology-section .para-text h6 { font-weight: 400; color: var(--muted); font-size: 1.05rem; margin-bottom: 2rem; max-width: 520px; }
   .methodology-section .content .row.methodology-grid, .methodology-section > .container > .row > .content > .row:last-child { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem; }
   .methodology-content .item h4 { color: var(--violet); font-size: 0.85rem; margin-bottom: 0.5rem; }
