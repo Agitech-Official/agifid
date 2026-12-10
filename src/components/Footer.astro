@@ -14,7 +14,7 @@ const strings = {
     why: 'Pourquoi nous', services: 'Services', contact: 'Contact', blog: 'Actualités', about: 'À propos', agitech: 'Agitech',
     nav: 'Navigation', whyAnchor: 'pourquoi',
     rights: '© 2026 AgiFid. Tous droits réservés.',
-    privacy: 'Politique de Confidentialité', terms: 'Conditions générales', manage: 'Gérer les cookies',
+    privacy: 'Politique de Confidentialité', terms: 'Conditions générales', manage: 'Gérer les cookies', itaa: 'Cabinet agréé ITAA',
   },
   en: {
     newsletter: 'Subscribe to our newsletter', emailPlaceholder: 'Your email',
@@ -23,7 +23,7 @@ const strings = {
     why: 'Why us', services: 'Services', contact: 'Contact', blog: 'Insights', about: 'About', agitech: 'Agitech',
     nav: 'Navigation', whyAnchor: 'why',
     rights: '© 2026 AgiFid. All rights reserved.',
-    privacy: 'Privacy Policy', terms: 'General Terms', manage: 'Manage cookies',
+    privacy: 'Privacy Policy', terms: 'General Terms', manage: 'Manage cookies', itaa: 'ITAA-certified firm',
   },
   nl: {
     newsletter: 'Schrijf u in voor onze nieuwsbrief', emailPlaceholder: 'Uw e-mailadres',
@@ -32,7 +32,7 @@ const strings = {
     why: 'Waarom wij', services: 'Diensten', contact: 'Contact', blog: 'Nieuws', about: 'Over ons', agitech: 'Agitech',
     nav: 'Navigatie', whyAnchor: 'waarom',
     rights: '© 2026 AgiFid. Alle rechten voorbehouden.',
-    privacy: 'Privacybeleid', terms: 'Algemene voorwaarden', manage: 'Cookies beheren',
+    privacy: 'Privacybeleid', terms: 'Algemene voorwaarden', manage: 'Cookies beheren', itaa: 'Erkend door het ITAA',
   },
 }[lang];
 
@@ -64,10 +64,11 @@ const base = pageType === 'home' ? '' : { fr: '/index.html', en: '/index-en.html
         <div class="top-text"><h5>{strings.tagline}</h5></div>
         <div class="content">
           <div class="address">
-            <h6>Mfinances</h6>
+            <h6>AgiFid SRL</h6>
             <p>11 Clos Lucien Outers, 1160</p>
             <p>Brussels, Belgium</p>
-            <p>TVA BE 0827635870</p>
+            <p>TVA BE 1043.103.059</p>
+            <p>{strings.itaa}</p>
           </div>
         </div>
       </div>
